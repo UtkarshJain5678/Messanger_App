@@ -2,20 +2,19 @@ import { addDoc, serverTimestamp } from "firebase/firestore";
 import { useState } from "react";
 
 export default function MessageSendField(props) {
-    const { db, userId, collection } = props;
+    const { db, user, collection } = props;
     const [newMessage, setNewMessage] = useState('');
 
-    // Handle form submission
     const handleSendMessage = async (e) => {
         e.preventDefault();
         if (newMessage.trim() === '') return;
 
         try {
-            // Add a new message to the 'messages' collection
+            // Add message to the 'messages'
             await addDoc(collection(db, 'messages'), {
                 text: newMessage,
                 createdAt: serverTimestamp(),
-                userId: userId,
+                emailId: user.email,
             });
             setNewMessage('');
         } catch (e) {
